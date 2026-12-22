@@ -1,0 +1,5 @@
+out/
+transcripts.tar.gz
+bundle-dry.json
+bundle-dry.err
+opening-prompt.txt
