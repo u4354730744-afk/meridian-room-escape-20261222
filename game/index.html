@@ -1,87 +1,108 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="The Meridian Room, an original one-room escape game." />
-  <title>The Meridian Room</title>
-  <style>
-    :root{--ink:#f4efe4;--muted:#aeb7bd;--gold:#e4b66a;--teal:#5ee0ce;--panel:#14212a;--panel2:#1b2c35;--danger:#f08d84}
-    *{box-sizing:border-box} html,body{margin:0;min-height:100%;background:#0b1217;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-    body{overflow-x:hidden}.app{min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(circle at 50% -10%,#3a4850 0,#111a21 45%,#080d11 100%)}
-    header{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid #314047;background:rgba(10,17,21,.93);position:sticky;top:0;z-index:5}
-    .brand{display:flex;align-items:center;gap:12px}.mark{width:36px;height:36px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:20px;box-shadow:0 0 18px #e4b66a33}.brand h1{font-size:18px;letter-spacing:.17em;margin:0}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.18em;margin-top:2px}.status{display:flex;gap:18px;align-items:center}.stat{font-size:12px;color:var(--muted);letter-spacing:.11em}.stat b{color:var(--ink);font-size:15px;margin-left:5px}.goal{color:var(--gold);font-size:12px;letter-spacing:.05em}
-    main{width:min(1240px,100%);margin:auto;padding:18px 20px 110px}.room-wrap{position:relative;border:1px solid #40525b;border-radius:16px;overflow:hidden;box-shadow:0 28px 80px #0008;background:#17252d}.room{position:relative;aspect-ratio:16/8.4;min-height:540px;background:linear-gradient(180deg,#283a42 0 59%,#46392f 59% 100%);overflow:hidden}.room:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#203139 0 11%,transparent 11% 89%,#203139 89%),linear-gradient(#ffffff08 1px,transparent 1px);background-size:auto,100% 44px;opacity:.8}.room:after{content:"";position:absolute;left:0;right:0;top:59%;height:5px;background:#152126;box-shadow:0 2px 0 #6a5544}
-    .hotspot{position:absolute;z-index:2;border-radius:10px;transition:transform .2s,box-shadow .2s;appearance:none;border:0;padding:0;background:transparent}.hotspot:focus-visible{outline:3px solid var(--teal)}
-    .arch{position:absolute;left:14%;top:8%;width:72%;height:64%;border:16px solid #566b72;border-bottom:0;border-radius:260px 260px 0 0;box-shadow:inset 0 0 0 4px #152228,0 0 40px #0008}.arch:after{content:"";position:absolute;left:4%;right:4%;top:4%;bottom:-20%;border:2px solid #8c9ea0;border-bottom:0;border-radius:220px 220px 0 0;opacity:.6}.floor-lines{position:absolute;inset:59% 0 0;background:repeating-linear-gradient(90deg,#594a3b 0 110px,#4a3b31 110px 220px);opacity:.7}.rug{position:absolute;left:27%;bottom:4%;width:47%;height:22%;border:10px solid #8b5b43;border-radius:50%;background:radial-gradient(ellipse,#2b5960 0 20%,#d19a5e 21% 23%,#27454c 24% 58%,#bb7d4b 59% 61%,#24373d 62%);box-shadow:0 16px 22px #0007;cursor:pointer}.rug:hover{filter:brightness(1.18)}
-    .fireplace{position:absolute;left:3%;top:31%;width:20%;height:31%;background:#273339;border:8px solid #536169;box-shadow:inset 0 0 0 3px #121c21;cursor:pointer}.fireplace:before{content:"";position:absolute;left:15%;right:15%;bottom:0;height:54%;background:radial-gradient(circle at 50% 70%,#ffcf73 0 9%,#db653f 10% 27%,transparent 28%),#151b1e;clip-path:polygon(10% 100%,16% 30%,50% 0,84% 30%,90% 100%)}.mantel{position:absolute;left:-8%;right:-8%;top:-12%;height:14%;background:#798a8c;border:2px solid #bcc5bf}.candle{position:absolute;width:8%;height:20%;background:#f4dd9b;bottom:48%;left:34%;z-index:2;border-radius:3px;box-shadow:0 0 20px #ffcf73}.candle:after{content:"";position:absolute;left:35%;top:-35%;width:30%;height:34%;border-radius:50%;background:#ffb23f;box-shadow:0 0 16px #ffb23f}
-    .painting{position:absolute;left:31%;top:14%;width:16%;height:24%;border:8px solid #b9854c;background:linear-gradient(135deg,#6b9aa0,#d39a5e 50%,#334d57);box-shadow:0 8px 16px #0007;cursor:pointer}.painting:before{content:"△ 3   ○ 1   ◇ 4";position:absolute;bottom:8%;left:8%;font-size:11px;color:#f8e8b5;letter-spacing:.1em;text-shadow:0 1px #111}.painting:hover{outline:3px solid var(--teal)}
-    .clock{position:absolute;left:51%;top:12%;width:15%;aspect-ratio:1;border:9px solid #b47a44;border-radius:50%;background:radial-gradient(circle,#eee3bf 0 65%,#a46f41 66%);box-shadow:0 8px 20px #0008;cursor:pointer}.clock:before,.clock:after{content:"";position:absolute;left:50%;top:50%;width:4px;height:39%;background:#273139;transform-origin:50% 0;border-radius:2px}.clock:before{transform:rotate(90deg)}.clock:after{height:30%;transform:rotate(15deg)}.clock:hover{filter:brightness(1.17)}
-    .bookshelf{position:absolute;right:3%;top:17%;width:22%;height:45%;background:#3c2922;border:9px solid #83583b;box-shadow:inset 0 0 0 3px #1e1715;cursor:pointer}.bookshelf:before{content:"";position:absolute;inset:20% 0 0;background:linear-gradient(#977346 0 7%,transparent 7% 47%,#977346 47% 54%,transparent 54% 94%,#977346 94%);background-size:100% 33.33%}.bookshelf:after{content:"▮ ▯ ▮ ▮  ▯ ▮ ▯\A ▯ ▮ ▯ ▮  ▮ ▯ ▮\A ▮ ▯ ▮ ▯  ▮ ▮ ▯";white-space:pre;position:absolute;inset:4% 7%;line-height:3.4;color:#e1a36b;letter-spacing:7px;font-size:18px}.bookshelf:hover{outline:3px solid var(--teal)}
-    .desk{position:absolute;left:41%;bottom:13%;width:29%;height:18%;background:#6d4a32;border:5px solid #a8794e;box-shadow:0 18px 25px #0008;cursor:pointer}.desk:before{content:"";position:absolute;left:10%;top:-34%;width:80%;height:38%;background:#8b6041;border:4px solid #b58254}.drawer{position:absolute;left:20%;top:-23%;width:25%;height:20%;background:#704a33;border:2px solid #a8794e}.drawer:after{content:"•";position:absolute;right:12%;top:8%;color:#e3be7a}.desk:hover{filter:brightness(1.13)}
-    .safe{position:absolute;left:25%;bottom:15%;width:12%;height:18%;border:5px solid #899699;border-radius:8px;background:linear-gradient(135deg,#46565a,#1d2a2d);box-shadow:0 10px 20px #0008;cursor:pointer;z-index:3}.safe:before{content:"SAFE\A · · ·";white-space:pre;position:absolute;inset:19% 0;text-align:center;font-size:12px;letter-spacing:.15em;color:#d8e5dd}.safe:after{content:"✣";position:absolute;right:12%;bottom:10%;color:#e4b66a}.safe:hover{outline:3px solid var(--teal)}
-    .plant{position:absolute;right:27%;bottom:14%;width:9%;height:20%;cursor:pointer}.plant:before{content:"";position:absolute;bottom:0;left:15%;width:70%;height:46%;background:#9b6d45;border-radius:0 0 14px 14px}.plant:after{content:"☘  ❧";position:absolute;bottom:30%;left:-15%;color:#65b986;font-size:38px;transform:rotate(-8deg);text-shadow:0 3px 2px #10251b}.plant:hover{filter:brightness(1.18)}
-    .lamp{position:absolute;left:77%;bottom:15%;width:8%;height:36%;cursor:pointer}.lamp:before{content:"";position:absolute;left:25%;bottom:0;width:50%;height:75%;background:#b8a781;box-shadow:3px 0 #746b55}.lamp:after{content:"";position:absolute;left:-5%;top:0;width:110%;height:27%;border-radius:50% 50% 12% 12%;background:#e1b86b;box-shadow:0 0 34px #e8b960aa}.lamp:hover{filter:brightness(1.16)}
-    .vent{position:absolute;left:7%;bottom:12%;width:16%;height:10%;border:4px solid #7c8887;background:repeating-linear-gradient(0deg,#263337 0 5px,#a8afb0 5px 8px);cursor:pointer}.vent:hover{outline:3px solid var(--teal)}
-    .door{position:absolute;right:8%;bottom:9%;width:14%;height:51%;background:linear-gradient(90deg,#513925,#714d31);border:8px solid #967351;box-shadow:inset 0 0 0 3px #2a1d17,0 12px 24px #0008;cursor:pointer}.door:before{content:"THE WAY OUT";position:absolute;top:7%;left:0;right:0;text-align:center;font-size:10px;letter-spacing:.16em;color:#eed197}.door:after{content:"◉";position:absolute;right:11%;top:52%;color:#e7c37d;font-size:18px}.door:hover{outline:3px solid var(--teal)}
-    .room .safe{z-index:4}
-    .hotspot[data-label]:hover:after{content:attr(data-label);position:absolute;left:50%;bottom:100%;transform:translateX(-50%);padding:5px 8px;background:#10191dcc;border:1px solid #66817d;border-radius:5px;white-space:nowrap;font-size:11px;color:#eff8ed;pointer-events:none}.room-note{position:absolute;left:29%;top:43%;color:#d6e3cb;font-size:11px;letter-spacing:.13em;transform:rotate(-7deg);text-shadow:0 1px #16201f;cursor:pointer}.room-note:hover{color:#fff}.hotspot.pulse{animation:pulse 1s ease-in-out 2}@keyframes pulse{50%{box-shadow:0 0 0 9px #5ee0ce55;transform:scale(1.04)}}
-    .lock-strip{display:flex;align-items:center;gap:10px;padding:10px 15px;background:#101a20;border-top:1px solid #41545b}.lock{font-size:11px;letter-spacing:.08em;color:#afc2c3;padding:7px 10px;border:1px solid #3f535a;border-radius:6px}.lock.open{color:#68e4bf;border-color:#68e4bf;background:#173c3b}.clue{margin-left:auto;color:#e6d09d;font-size:12px}
-    .inventory{position:fixed;z-index:7;bottom:0;left:0;right:0;padding:10px max(20px,calc((100vw - 1240px)/2 + 20px));background:#0c151aee;border-top:1px solid #394f55;backdrop-filter:blur(12px);display:flex;align-items:center;gap:12px}.inv-title{font-size:11px;letter-spacing:.15em;color:var(--gold);white-space:nowrap}.items{display:flex;gap:8px;overflow-x:auto;flex:1}.item{width:58px;height:50px;flex:0 0 auto;border:1px solid #3d565a;border-radius:7px;background:#182a31;color:#e6cf9a;display:grid;place-items:center;cursor:pointer;font-size:22px;position:relative}.item small{position:absolute;bottom:3px;left:0;right:0;text-align:center;font-size:8px;letter-spacing:.06em;color:#b7c2c0}.item:hover{border-color:var(--teal);transform:translateY(-3px)}.empty{color:#63777a;font-size:12px;letter-spacing:.06em}
-    dialog{border:1px solid #567078;border-radius:12px;background:#122028;color:var(--ink);width:min(500px,calc(100vw - 30px));padding:0;box-shadow:0 25px 80px #000c}dialog::backdrop{background:#061015b8;backdrop-filter:blur(4px)}.modal{padding:24px}.modal h2{margin:0 0 8px;font-size:25px;letter-spacing:.03em}.modal p{color:#bdc8c7;line-height:1.55}.modal-kicker{font-size:10px;letter-spacing:.18em;color:var(--gold)}.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{border:0;border-radius:6px;padding:11px 15px;font:inherit;cursor:pointer;background:#dba95f;color:#172127;font-weight:700}.btn.alt{background:#28444b;color:#e4f2e8;border:1px solid #5e8588}.btn:hover{filter:brightness(1.1)}input.code{width:100%;padding:13px;background:#0a1419;border:1px solid #547078;color:#fff;border-radius:7px;font-size:24px;letter-spacing:.4em;text-align:center;margin:10px 0}.feedback{margin-top:12px;color:#f2d49a;min-height:20px}.item-card{display:flex;align-items:center;gap:18px}.item-card .big{font-size:52px;color:var(--gold)}
-    .toast{position:fixed;z-index:12;left:50%;bottom:85px;transform:translateX(-50%) translateY(15px);opacity:0;background:#10252b;border:1px solid #5c8582;padding:11px 16px;border-radius:8px;color:#e2f1e7;transition:.2s;box-shadow:0 8px 30px #0008;pointer-events:none}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.win{background:radial-gradient(circle at 50% 0,#2b5c58,#122027 60%)}.stars{font-size:32px;color:#f6ce76;letter-spacing:5px}.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.result-grid div{border:1px solid #416168;padding:10px;border-radius:6px;text-align:center}.result-grid b{display:block;font-size:20px;color:#fff}.result-grid small{font-size:9px;color:#adbfbd;letter-spacing:.1em}
-    @media (max-width:780px){header{padding:11px 13px}.brand h1{font-size:13px}.brand small{font-size:8px}.status{gap:7px}.goal{display:none}main{padding:10px 8px 105px}.room{min-height:480px;aspect-ratio:auto;height:calc(100vh - 240px);max-height:690px}.painting{left:28%;top:12%;width:20%;height:20%}.clock{left:52%;top:10%;width:19%}.bookshelf{right:2%;top:19%;width:28%;height:43%}.desk{left:34%;width:35%}.safe{left:20%;width:15%}.lamp{left:74%}.door{right:6%;width:17%}.rug{left:20%;width:54%}.room-note{left:23%;top:43%;font-size:9px}.lock-strip{overflow-x:auto}.lock{white-space:nowrap}.clue{display:none}.inventory{padding:9px 10px}.inv-title{font-size:9px}.item{width:53px;height:46px}.modal h2{font-size:21px}}
-    @media (max-width:480px){header{flex-wrap:wrap;gap:10px}.brand{width:100%}.status{width:100%;justify-content:space-between;gap:6px}.status .btn{padding:9px 12px}.lock-strip{flex-wrap:wrap;gap:6px}.lock{font-size:10px;padding:7px 8px}}
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a36">
+  <meta name="description" content="A quiet, original one-room escape game in a harbor observatory.">
+  <title>The Tidekeeper's Observatory — an escape room</title>
+  <link rel="stylesheet" href="./room.css">
 </head>
 <body>
-<div class="app">
-  <header><div class="brand"><div class="mark">✦</div><div><h1>THE MERIDIAN ROOM</h1><small>ONE ROOM · SIX STEPS · FIND THE WAY OUT</small></div></div><div class="status"><span class="stat">TIME <b id="time">00:00</b></span><span class="stat">MOVES <b id="moves">0</b></span><button class="btn alt" id="hintBtn">Hint</button><button class="btn alt" id="restartBtn">Restart</button></div></header>
-  <main>
-    <div class="goal">GOAL · Open the marked door before the room's meridian turns.</div>
-    <section class="room-wrap" aria-label="The Meridian Room">
-      <div class="room" id="room">
-        <div class="arch"></div><div class="floor-lines"></div>
-        <button class="hotspot fireplace" data-id="fireplace" data-label="Inspect the fireplace"></button><button class="hotspot painting" data-id="painting" data-label="Inspect the painting"></button><button class="hotspot clock" data-id="clock" data-label="Inspect the meridian clock"></button><button class="hotspot bookshelf" data-id="bookshelf" data-label="Search the bookshelf"></button><button class="hotspot desk" data-id="desk" data-label="Search the writing desk"></button><button class="hotspot safe" data-id="safe" data-label="Try the keypad safe"></button><button class="hotspot plant" data-id="plant" data-label="Inspect the plant"></button><button class="hotspot lamp" data-id="lamp" data-label="Inspect the lamp"></button><button class="hotspot vent" data-id="vent" data-label="Check the floor vent"></button><button class="hotspot rug" data-id="rug" data-label="Lift the rug"></button><button class="hotspot door" data-id="door" data-label="Try the marked door"></button><button class="hotspot" style="left:68%;top:27%;width:8%;height:12%" data-id="window" data-label="Inspect the high window"></button><button class="hotspot" style="left:15%;top:16%;width:9%;height:14%" data-id="sconce" data-label="Inspect the wall sconce"></button><button class="hotspot" style="left:82%;top:6%;width:12%;height:7%" data-id="beam" data-label="Inspect the ceiling beam"></button><button class="hotspot" style="left:27%;top:41%;width:24%;height:8%" data-id="note" data-label="Read the tiny note"></button>
-        <div class="room-note" aria-hidden="true">LOOK BETWEEN THE HOURS</div>
+  <header class="masthead">
+    <div class="brand-mark" aria-hidden="true">✦</div>
+    <div class="brand-copy">
+      <p class="eyebrow">A ONE-ROOM ESCAPE · THE OLD HARBOR</p>
+      <h1>The Tidekeeper's Observatory</h1>
+    </div>
+    <p class="goal"><span class="goal-tag">YOUR AIM</span> Restore the tide clock and release the harbor door.</p>
+  </header>
+
+  <main class="layout">
+    <section class="room-card" aria-label="The harbor observatory room">
+      <div class="room-frame">
+        <div class="scene" id="scene">
+          <img class="room-art" src="./assets/observatory.svg" alt="A detailed harbor observatory: tide chart, brass chronometer, desk keypad, telescope, globe, shelves, and a locked oak door." draggable="false">
+          <div class="hotspots" aria-label="Room places">
+            <button class="hotspot spot-window" data-place="window" aria-label="Look through the harbor window"><span>Window</span></button>
+            <button class="hotspot spot-painting" data-place="painting" aria-label="Inspect the harbor painting"><span>Harbor painting</span></button>
+            <button class="hotspot spot-chart" data-place="chart" aria-label="Read the tide chart"><span>Tide chart</span></button>
+            <button class="hotspot spot-chronometer" data-place="chronometer" aria-label="Inspect the tide chronometer"><span>Tide chronometer · dial lock</span></button>
+            <button class="hotspot spot-door" data-place="door" aria-label="Try the oak exit door"><span>Oak door · final lock</span></button>
+            <button class="hotspot spot-telescope" data-place="telescope" aria-label="Search the telescope"><span>Telescope</span></button>
+            <button class="hotspot spot-keypad" data-place="keypad" aria-label="Use the desk keypad"><span>Desk keypad · lock</span></button>
+            <button class="hotspot spot-shelf" data-place="shelf" aria-label="Search the bookcase"><span>Bookcase</span></button>
+            <button class="hotspot spot-globe" data-place="globe" aria-label="Inspect the brass globe"><span>Brass globe</span></button>
+            <button class="hotspot spot-lamp" data-place="lamp" aria-label="Inspect the reading lamp"><span>Reading lamp</span></button>
+            <button class="hotspot spot-slate" data-place="slate" aria-label="Read the slate by the door"><span>Chalk slate</span></button>
+            <button class="hotspot spot-bottle" data-place="bottle" aria-label="Inspect the ship in a bottle"><span>Ship in a bottle</span></button>
+            <button class="hotspot spot-rug" data-place="rug" aria-label="Lift the burgundy rug"><span>Harbor rug</span></button>
+            <button class="hotspot spot-vent" data-place="vent" aria-label="Check the floor vent"><span>Floor vent</span></button>
+          </div>
+          <div class="scene-banner" aria-hidden="true"><span>THE HARBOR ROOM</span><i></i><span>01 / 01</span></div>
+        </div>
       </div>
-      <div class="lock-strip"><span class="lock" id="lockSafe">▣ SAFE · LOCKED</span><span class="lock" id="lockClock">◌ DIAL · LOCKED</span><span class="lock" id="lockDoor">▱ DOOR · LOCKED</span><span class="clue" id="clue">The room is listening.</span></div>
+      <div class="room-caption">
+        <span class="caption-symbol" aria-hidden="true">◉</span>
+        <p id="feedback" role="status" aria-live="polite">The room is still. The tide chart hangs in plain sight.</p>
+        <span class="caption-key">Select an object to inspect</span>
+      </div>
     </section>
+
+    <aside class="control-panel" aria-label="Journal and inventory">
+      <div class="panel-head">
+        <div><p class="eyebrow">FIELD JOURNAL</p><h2>Escape record</h2></div>
+        <span class="live-dot" aria-label="Run active"></span>
+      </div>
+
+      <div class="metrics" aria-label="Run statistics">
+        <div><span>TIME</span><strong id="time">00:00</strong></div>
+        <div><span>MOVES</span><strong id="moves">0</strong></div>
+        <div><span>SOLVED</span><strong id="solvedCount">0 / 7</strong></div>
+      </div>
+
+      <section class="locks" aria-label="Three locks">
+        <h3>THE WAY OUT</h3>
+        <div class="lock-row" id="lock-keypad"><span class="lock-icon" aria-hidden="true">▦</span><div><b>Desk cipher</b><small>3-number keypad</small></div><em>SEALED</em></div>
+        <div class="lock-row" id="lock-dial"><span class="lock-icon" aria-hidden="true">◉</span><div><b>Tide compass</b><small>Direction dial</small></div><em>SEALED</em></div>
+        <div class="lock-row" id="lock-door"><span class="lock-icon" aria-hidden="true">▤</span><div><b>Harbor door</b><small>Final bolt</small></div><em>SEALED</em></div>
+      </section>
+
+      <section class="inventory-section" aria-label="Inventory, always available">
+        <div class="section-heading"><h3>FOUND OBJECTS</h3><span id="itemCount">0 / 6</span></div>
+        <div class="inventory" id="inventory"><p class="empty-inventory">Your pockets are empty.<br>Search the room.</p></div>
+        <div class="inspection" id="inspection" aria-live="polite">
+          <span class="inspect-glyph" aria-hidden="true">✧</span>
+          <p>Select a found object to inspect it. Select it again, then choose a room object to try it there.</p>
+        </div>
+      </section>
+
+      <section class="journal" aria-label="Puzzle progress">
+        <h3>YOUR NOTES</h3>
+        <ol id="progress">
+          <li data-step="chart">Read the pictorial tide clue</li>
+          <li data-step="cipher">Open the desk cipher</li>
+          <li data-step="tools">Fit the clock tools</li>
+          <li data-step="clock">Wake the chronometer</li>
+          <li data-step="route">Reveal the compass route</li>
+          <li data-step="dial">Set the tide compass</li>
+          <li data-step="escape">Release the harbor door</li>
+        </ol>
+      </section>
+
+      <div class="panel-actions">
+        <button class="action-button hint-button" id="hintButton"><span aria-hidden="true">✦</span> Hint <small>tier 1 of 3</small></button>
+        <button class="action-button restart-button" id="restartButton"><span aria-hidden="true">↻</span> Restart</button>
+      </div>
+      <p class="footer-note">No rush at sea. Your clock runs while you explore.</p>
+    </aside>
   </main>
-  <div class="inventory"><span class="inv-title">FOUND</span><div class="items" id="items"><span class="empty">Search the room to fill your inventory.</span></div></div>
-</div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<dialog id="dialog"><div class="modal" id="modal"></div></dialog>
-<script>
-(() => {
-  const $=id=>document.getElementById(id), dialog=$('dialog'), modal=$('modal');
-  const state={items:[],safe:false,books:false,clock:false,door:false,steps:0,start:Date.now(),seconds:0,hints:0};
-  const itemData={key:['🔑','Brass key','A small key with a meridian notch.'],lens:['◉','Blue lens','The lens makes faint ink legible.'],wire:['⌁','Copper wire','A length of wire, still warm.'],chip:['⬢','Blue chip','A numbered chip, marked 241.'],emblem:['✦','Sun emblem','A brass emblem shaped like a star.'],token:['⬡','Door token','The final token, cut for the marked door.']};
-  let tick=setInterval(()=>{state.seconds=Math.floor((Date.now()-state.start)/1000); render();},1000);
-  function render(){ $('time').textContent=fmt(state.seconds); $('moves').textContent=state.steps; const el=$('items');el.innerHTML=state.items.length?state.items.map(id=>`<button class="item" data-item="${id}" title="Inspect ${itemData[id][1]}">${itemData[id][0]}<small>${itemData[id][1]}</small></button>`).join(''):'<span class="empty">Search the room to fill your inventory.</span>'; [['lockSafe',state.safe],['lockClock',state.clock],['lockDoor',state.door]].forEach(([id,open])=>{const e=$(id);e.classList.toggle('open',open);if(open)e.textContent=e.textContent.replace('LOCKED','OPEN');}); }
-  function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
-  function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2600)}
-  function move(t){state.steps++;toast(t);render()}
-  function has(id){return state.items.includes(id)} function add(id){if(!has(id)){state.items.push(id);toast('Found: '+itemData[id][1]);render()}}
-  function open(content){modal.innerHTML=content;dialog.showModal()}
-  function inspect(id){const d=itemData[id];open(`<div class="item-card"><div class="big">${d[0]}</div><div><span class="modal-kicker">INVENTORY ITEM</span><h2>${d[1]}</h2><p>${d[2]}</p></div></div><div class="modal-actions"><button class="btn alt" data-close>Close</button></div>`)}
-  function solveCode(kind){const isSafe=kind==='safe';open(`<span class="modal-kicker">${isSafe?'KEYPAD SAFE':'MERIDIAN DIAL'}</span><h2>${isSafe?'Three numbers, hidden in plain sight.':'Set the sequence the room remembers.'}</h2><p>${isSafe?'The little painting and the tiny note keep repeating a pattern.':'Through the blue lens, the clock engraving reads 2 · 4 · 1.'}</p><input class="code" id="code" inputmode="numeric" maxlength="3" aria-label="three digit code" placeholder="···"><div class="feedback" id="feedback"></div><div class="modal-actions"><button class="btn" data-submit>${isSafe?'Check code':'Align dial'}</button><button class="btn alt" data-close>Leave it</button></div>`);$('code').focus();modal.querySelector('[data-submit]').onclick=()=>{const v=$('code').value;if((isSafe&&v==='314')||(!isSafe&&v==='241')){dialog.close();state[isSafe?'safe':'clock']=true;move(isSafe?'The safe clicks open. A brass key waits inside.':'The dial aligns. A blue chip slides free.');if(isSafe)add('key');else add('chip');render()}else{$('feedback').textContent='That sequence does not move the lock. Look again and try a different order.';state.steps++;render()}}}
-  function interact(id){
-    if(id==='note'){move('A tiny note says: LOOK BETWEEN THE HOURS.');$('clue').textContent='Clue found · 3 △ 1 ○ 4 ◇';return}
-    if(id==='painting'){move('The painting hides three shapes: triangle 3, circle 1, diamond 4.');return}
-    if(id==='safe'){if(state.safe){move('The safe is empty. Its brass key is in your inventory.')}else solveCode('safe');return}
-    if(id==='bookshelf'){if(!state.safe){move('A brass keyhole is hidden behind the shelf spine. First, open the keypad safe.')}else if(!has('key')){move('The false book has a triangular keyway. The brass key is missing.')}else if(!state.books){state.books=true;state.items=state.items.filter(item=>item!=='key');render();add('lens');move('The brass key turns in the false book. A blue lens is inside.')}else move('The shelf yields no more secrets.');return}
-    if(id==='clock'){if(!has('lens')){move('The clock glass is clouded. A faint engraving sits beneath it, too pale to read.')}else if(state.clock){move('The dial is already aligned.')}else solveCode('clock');return}
-    if(id==='door'){if(!state.clock){move('Three brass sockets glow on the door. Find the dial sequence first.')}else if(!has('wire')){move('The token socket is open, but a thin copper bridge is missing. Search the room.')}else if(!has('token')){add('token');move('The blue chip plus copper wire forms a door token.')}else if(!state.door){state.door=true;move('The token turns. The Meridian Room opens.');setTimeout(win,420)}else move('The open doorway leads to morning.');return}
-    if(id==='vent'){if(!has('wire')){add('wire');move('Behind the vent grille, a copper wire is coiled around a star emblem.');add('emblem')}else move('Only dust remains beneath the grille.');return}
-    if(id==='desk'){if(!has('wire')){add('wire');move('A drawer holds a copper wire. It may bridge a lock.')}else move('The drawer is empty.');return}
-    if(id==='rug'){if(!has('emblem')){add('emblem');move('Under the rug, a brass sun emblem catches the light.')}else move('The rug is pinned by the floorboards.');return}
-    const feedback={fireplace:'The fire is cold, but the ash spells a single word: MERIDIAN.',plant:'The leaves point toward the floor vent.',lamp:'The lamp flickers three times, then steadies.',window:'Rain marks the glass in a repeating 1-2-1 pattern.',sconce:'The sconce is loose, yet there is no space behind it.',beam:'A carved star points down toward the rug.'}; move(feedback[id]||'You inspect the room. Every detail may matter.');
-  }
-  function win(){const stars=state.seconds<120?3:state.seconds<240?2:1;open(`<div class="win"><span class="modal-kicker">ESCAPE COMPLETE</span><h2>The Meridian Room releases you.</h2><div class="stars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div><div class="result-grid"><div><b>${fmt(state.seconds)}</b><small>TIME</small></div><div><b>${state.steps}</b><small>MOVES</small></div><div><b>${stars}/3</b><small>STARS</small></div></div><p>You read the hidden clue, opened the keypad safe, used the key on the bookshelf, aligned the dial, and built the final token from the chip and copper wire.</p><div class="modal-actions"><button class="btn" data-restart>Play again</button></div></div>`)}
-  function hint(){state.hints++;const h=state.hints%4;if(h===1)toast('Nudge · The painting is more than decoration.');else if(h===2)toast('Clearer · The shapes on the painting are numbers.');else toast('Exact · Enter 314 in the safe, use the brass key on the bookshelf, read 241 through the lens on the clock, use the blue chip and copper wire to make the door token, then open the west door.');state.steps++;render()}
-  $('room').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b){b.classList.add('pulse');setTimeout(()=>b.classList.remove('pulse'),850);interact(b.dataset.id)}});$('items').addEventListener('click',e=>{const b=e.target.closest('[data-item]');if(b)inspect(b.dataset.item)});$('hintBtn').onclick=hint;$('restartBtn').onclick=()=>{if(confirm('Restart this room?'))location.reload()};dialog.addEventListener('click',e=>{if(e.target===dialog||e.target.closest('[data-close]'))dialog.close();if(e.target.closest('[data-restart]'))location.reload()});render();
-})();
-</script>
+
+  <dialog id="gameDialog" aria-labelledby="dialogTitle">
+    <form method="dialog"><button class="dialog-close" aria-label="Close puzzle">×</button></form>
+    <div id="dialogContent"></div>
+  </dialog>
+  <div class="sr-only" id="announcer" aria-live="assertive"></div>
+  <script src="./room.js"></script>
 </body>
 </html>
